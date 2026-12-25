@@ -1,0 +1,20 @@
+.month-field {
+  max-width: 220px;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 8px 0;
+}
+
+.category-row {
+  align-items: flex-start;
+}
+
+.remove-row {
+  margin-top: 22px;
+}
+
+.progress-col {
+  min-width: 160px;
+}

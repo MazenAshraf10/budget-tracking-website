@@ -1,0 +1,17 @@
+.report-title {
+  margin: 8px 0 16px;
+}
+
+.progress-col {
+  min-width: 160px;
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+@media print {
+  .no-print {
+    display: none;
+  }
+}

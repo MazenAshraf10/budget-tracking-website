@@ -1,0 +1,116 @@
+<h1>Expenses</h1>
+
+<div class="box">
+  <h2>{{ editingId === null ? 'Add expense' : 'Edit expense' }}</h2>
+
+  <form [formGroup]="expenseForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-row">
+      <div class="field">
+        <label for="title">Title</label>
+        <input id="title" type="text" formControlName="title" placeholder="e.g. Groceries" />
+        <div class="error" *ngIf="expenseForm.controls.title.touched && expenseForm.controls.title.errors?.['required']">
+          Title is required.
+        </div>
+        <div class="error" *ngIf="expenseForm.controls.title.touched && expenseForm.controls.title.errors?.['minlength']">
+          At least 2 characters.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="amount">Amount (EGP)</label>
+        <input id="amount" type="number" formControlName="amount" min="0" step="0.01" />
+        <div class="error" *ngIf="expenseForm.controls.amount.touched && expenseForm.controls.amount.errors?.['required']">
+          Amount is required.
+        </div>
+        <div class="error" *ngIf="expenseForm.controls.amount.touched && expenseForm.controls.amount.errors?.['min']">
+          Amount must be greater than 0.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" formControlName="category">
+          <option value="" disabled>Choose a category</option>
+          <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+        </select>
+        <div class="error" *ngIf="expenseForm.controls.category.touched && expenseForm.controls.category.errors?.['required']">
+          Please choose a category.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="date">Date</label>
+        <input id="date" type="date" formControlName="date" />
+        <div class="error" *ngIf="expenseForm.controls.date.touched && expenseForm.controls.date.errors?.['required']">
+          Date is required.
+        </div>
+      </div>
+    </div>
+
+    <div class="field checkbox-field">
+      <input id="recurring" type="checkbox" formControlName="recurring" />
+      <label for="recurring">Recurring expense (repeats every month, e.g. rent)</label>
+    </div>
+
+    <div class="actions">
+      <button mat-flat-button type="submit">{{ editingId === null ? 'Add expense' : 'Save changes' }}</button>
+      <button mat-stroked-button type="button" *ngIf="editingId !== null" (click)="cancelEdit()">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<div class="box">
+  <div class="page-header">
+    <h2>My expenses</h2>
+    <div class="filter">
+      <label for="filterCategory">Category:</label>
+      <select id="filterCategory" [(ngModel)]="filterCategory">
+        <option value="">All</option>
+        <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+      </select>
+      <input id="recurringOnly" type="checkbox" [(ngModel)]="recurringOnly" />
+      <label for="recurringOnly">Recurring only</label>
+    </div>
+  </div>
+
+  <p class="empty" *ngIf="loading">Loading...</p>
+  <p class="empty" *ngIf="!loading && filteredExpenses.length === 0">No expenses found.</p>
+
+  <div class="table-wrapper" *ngIf="!loading && filteredExpenses.length > 0">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th class="num">Amount</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let expense of filteredExpenses" [class.editing]="expense.id === editingId">
+          <td>{{ expense.date | date: 'mediumDate' }}</td>
+          <td>
+            {{ expense.title }}
+            <span class="tag" *ngIf="expense.recurring">Recurring</span>
+          </td>
+          <td>{{ expense.category }}</td>
+          <td class="num text-red">{{ expense.amount | currency: 'EGP ' }}</td>
+          <td>
+            <div class="actions row-actions">
+              <button mat-stroked-button type="button" (click)="startEdit(expense)">Edit</button>
+              <button mat-button type="button" class="delete-btn" (click)="deleteExpense(expense)">Delete</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3">Total ({{ filteredExpenses.length }} items)</td>
+          <td class="num">{{ total | currency: 'EGP ' }}</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

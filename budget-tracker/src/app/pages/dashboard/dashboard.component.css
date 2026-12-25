@@ -1,0 +1,15 @@
+h1 {
+  margin-bottom: 4px;
+}
+
+.goal-row {
+  margin-bottom: 14px;
+}
+
+.goal-info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}

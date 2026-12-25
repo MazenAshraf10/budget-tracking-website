@@ -1,0 +1,104 @@
+<h1>Reports</h1>
+
+<div class="box no-print">
+  <div class="page-header">
+    <div class="filter">
+      <label for="month">Month:</label>
+      <input id="month" type="month" [(ngModel)]="selectedMonth" />
+      <button mat-flat-button type="button" [disabled]="loading" (click)="generate()">Generate report</button>
+    </div>
+    <button mat-stroked-button type="button" [disabled]="loading || reportMonth === ''" (click)="print()">Print / Save as PDF</button>
+  </div>
+</div>
+
+<p class="empty" *ngIf="loading">Loading...</p>
+
+<ng-container *ngIf="!loading && reportMonth !== ''">
+  <h2 class="report-title">Financial report — {{ reportMonth | date: 'MMMM yyyy' }}</h2>
+
+  <div class="box">
+    <h2>1. Income vs expenses</h2>
+    <div class="cards">
+      <app-summary-card title="Total income" [amount]="totalIncome" color="green"></app-summary-card>
+      <app-summary-card title="Total expenses" [amount]="totalExpenses" color="red"></app-summary-card>
+      <app-summary-card title="Balance" [amount]="balance" color="blue">
+        Savings rate: {{ savingsRate | percent: '1.0-0' }}
+      </app-summary-card>
+    </div>
+    <app-chart *ngIf="totalIncome > 0 || totalExpenses > 0" type="bar" [labels]="chartLabels" [datasets]="chartDatasets"></app-chart>
+    <p class="empty" *ngIf="totalIncome === 0 && totalExpenses === 0">No income or expenses in this month.</p>
+  </div>
+
+  <div class="box">
+    <h2>2. Budget variance</h2>
+    <p class="empty" *ngIf="varianceRows === null">
+      No budget for this month. <a routerLink="/budgets">Create a budget</a> to see the variance.
+    </p>
+
+    <div class="table-wrapper" *ngIf="varianceRows !== null">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th class="num">Budget limit</th>
+            <th class="num">Actual spent</th>
+            <th class="num">Variance</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of varianceRows">
+            <td>{{ row.category }}</td>
+            <td class="num">{{ row.limit | currency: 'EGP ' }}</td>
+            <td class="num">{{ row.spent | currency: 'EGP ' }}</td>
+            <td class="num" [ngClass]="row.overBudget ? 'text-red' : 'text-green'">{{ row.variance | currency: 'EGP ' }}</td>
+            <td>
+              <span class="tag red" *ngIf="row.overBudget">Over budget</span>
+              <span class="tag green" *ngIf="!row.overBudget">Within budget</span>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>Total</td>
+            <td class="num">{{ totalLimit | currency: 'EGP ' }}</td>
+            <td class="num">{{ totalSpentInBudget | currency: 'EGP ' }}</td>
+            <td class="num" [ngClass]="totalLimit - totalSpentInBudget < 0 ? 'text-red' : 'text-green'">
+              {{ totalLimit - totalSpentInBudget | currency: 'EGP ' }}
+            </td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+      <p class="text-muted small">Variance = budget limit − actual spent. A negative value means you spent more than planned.</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>3. Savings progress</h2>
+    <p class="empty" *ngIf="goalRows.length === 0">No goals yet. <a routerLink="/goals">Create a goal</a>.</p>
+
+    <div class="table-wrapper" *ngIf="goalRows.length > 0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Goal</th>
+            <th class="num">Target</th>
+            <th class="num">Saved</th>
+            <th class="num">Remaining</th>
+            <th class="progress-col">Progress</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let goal of goalRows">
+            <td>{{ goal.name }}</td>
+            <td class="num">{{ goal.targetAmount | currency: 'EGP ' }}</td>
+            <td class="num">{{ goal.savedAmount | currency: 'EGP ' }}</td>
+            <td class="num">{{ goal.remaining | currency: 'EGP ' }}</td>
+            <td class="progress-col"><app-progress-bar [value]="goal.savedAmount" [max]="goal.targetAmount"></app-progress-bar></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ng-container>

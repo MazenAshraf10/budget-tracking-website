@@ -1,0 +1,19 @@
+# Dependencies and generated build output
+node_modules/
+dist/
+out-tsc/
+.angular/
+coverage/
+
+# Local tool / editor settings
+.idea/
+.vscode/
+*.log
+
+# Secrets (none are used now, keep them out if added later)
+.env
+.env.*
+
+# System files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,86 @@
+<h1>Savings Goals</h1>
+
+<div class="box">
+  <h2>{{ editingId === null ? 'New goal' : 'Edit goal' }}</h2>
+
+  <form [formGroup]="goalForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-row">
+      <div class="field">
+        <label for="name">Goal name</label>
+        <input id="name" type="text" formControlName="name" placeholder="e.g. Summer vacation" />
+        <div class="error" *ngIf="goalForm.controls.name.touched && goalForm.controls.name.errors?.['required']">
+          Name is required.
+        </div>
+        <div class="error" *ngIf="goalForm.controls.name.touched && goalForm.controls.name.errors?.['minlength']">
+          At least 2 characters.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="targetAmount">Target amount (EGP)</label>
+        <input id="targetAmount" type="number" formControlName="targetAmount" min="1" />
+        <div class="error" *ngIf="goalForm.controls.targetAmount.touched && goalForm.controls.targetAmount.errors?.['required']">
+          Target is required.
+        </div>
+        <div class="error" *ngIf="goalForm.controls.targetAmount.touched && goalForm.controls.targetAmount.errors?.['min']">
+          Target must be at least 1.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="savedAmount">Already saved (EGP)</label>
+        <input id="savedAmount" type="number" formControlName="savedAmount" min="0" />
+        <div class="error" *ngIf="goalForm.controls.savedAmount.touched && goalForm.controls.savedAmount.errors?.['required']">
+          Enter 0 if you have not saved anything yet.
+        </div>
+        <div class="error" *ngIf="goalForm.controls.savedAmount.touched && goalForm.controls.savedAmount.errors?.['min']">
+          Cannot be negative.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="deadline">Deadline (optional)</label>
+        <input id="deadline" type="date" formControlName="deadline" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button mat-flat-button type="submit">{{ editingId === null ? 'Create goal' : 'Save changes' }}</button>
+      <button mat-stroked-button type="button" *ngIf="editingId !== null" (click)="cancelEdit()">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<p class="empty" *ngIf="loading">Loading...</p>
+<div class="box empty" *ngIf="!loading && goals.length === 0">No goals yet. Create your first goal above.</div>
+
+<div class="goal-grid">
+  <div class="box goal-card" *ngFor="let goal of goals" [class.reached]="isReached(goal)">
+    <div class="goal-title">
+      <h2>{{ goal.name }}</h2>
+      <span class="tag green" *ngIf="isReached(goal)">Goal reached 🎉</span>
+    </div>
+
+    <p class="amounts">
+      <strong>{{ goal.savedAmount | currency: 'EGP ' }}</strong>
+      <span class="text-muted"> of {{ goal.targetAmount | currency: 'EGP ' }}</span>
+    </p>
+
+    <app-progress-bar [value]="goal.savedAmount" [max]="goal.targetAmount"></app-progress-bar>
+
+    <p class="text-muted small">
+      Remaining: {{ remaining(goal) | currency: 'EGP ' }}
+      <span *ngIf="goal.deadline"> · Deadline: {{ goal.deadline | date: 'mediumDate' }}</span>
+    </p>
+
+    <div class="add-money" *ngIf="!isReached(goal) && goal.id !== undefined">
+      <input type="number" min="1" placeholder="Amount" [(ngModel)]="addAmounts[goal.id]" />
+      <button mat-flat-button type="button" (click)="addMoney(goal)">Add money</button>
+    </div>
+
+    <div class="actions">
+      <button mat-stroked-button type="button" (click)="startEdit(goal)">Edit</button>
+      <button mat-button type="button" class="delete-btn" (click)="deleteGoal(goal)">Delete</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,100 @@
+<h1>Budgets</h1>
+
+<div class="box">
+  <h2>{{ editingId === null ? 'Create a monthly budget' : 'Edit budget' }}</h2>
+
+  <div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <form [formGroup]="budgetForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field month-field">
+      <label for="month">Month</label>
+      <input id="month" type="month" formControlName="month" />
+      <div class="error" *ngIf="budgetForm.controls.month.touched && budgetForm.controls.month.errors?.['required']">
+        Please choose a month.
+      </div>
+    </div>
+
+    <h3>Categories and limits</h3>
+
+    <div formArrayName="categories">
+      <div class="form-row category-row" *ngFor="let row of rows.controls; let i = index" [formGroupName]="i">
+        <div class="field">
+          <label [for]="'category' + i">Category</label>
+          <select [id]="'category' + i" formControlName="category">
+            <option value="" disabled>Choose a category</option>
+            <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+          </select>
+          <div class="error" *ngIf="row.controls.category.touched && row.controls.category.errors?.['required']">
+            Please choose a category.
+          </div>
+        </div>
+
+        <div class="field">
+          <label [for]="'limit' + i">Limit (EGP)</label>
+          <input [id]="'limit' + i" type="number" formControlName="limit" min="1" />
+          <div class="error" *ngIf="row.controls.limit.touched && row.controls.limit.errors?.['required']">
+            Limit is required.
+          </div>
+          <div class="error" *ngIf="row.controls.limit.touched && row.controls.limit.errors?.['min']">
+            Limit must be at least 1.
+          </div>
+        </div>
+
+        <button mat-button type="button" class="delete-btn remove-row" [disabled]="rows.length === 1" (click)="removeRow(i)">
+          Remove
+        </button>
+      </div>
+    </div>
+
+    <div class="error" *ngIf="rows.errors?.['duplicateCategory']">Each category can appear only once in a budget.</div>
+
+    <div class="actions">
+      <button mat-stroked-button type="button" (click)="addRow()">+ Add category</button>
+      <button mat-flat-button type="submit">{{ editingId === null ? 'Create budget' : 'Save changes' }}</button>
+      <button mat-stroked-button type="button" *ngIf="editingId !== null" (click)="cancelEdit()">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<p class="empty" *ngIf="loading">Loading...</p>
+<div class="box empty" *ngIf="!loading && budgetViews.length === 0">No budgets yet. Create your first monthly budget above.</div>
+
+<div class="box" *ngFor="let view of budgetViews">
+  <div class="page-header">
+    <h2>{{ view.budget.month | date: 'MMMM yyyy' }}</h2>
+    <div class="actions">
+      <button mat-stroked-button type="button" (click)="startEdit(view.budget)">Edit</button>
+      <button mat-button type="button" class="delete-btn" (click)="deleteBudget(view.budget)">Delete</button>
+    </div>
+  </div>
+
+  <p class="text-muted">
+    Spent {{ view.totalSpent | currency: 'EGP ' }} of {{ view.totalLimit | currency: 'EGP ' }}
+  </p>
+
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th class="num">Limit</th>
+          <th class="num">Spent</th>
+          <th class="progress-col">Used</th>
+          <th class="num">Remaining</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of view.rows">
+          <td>
+            {{ row.category }}
+            <span class="tag red" *ngIf="row.overBudget">Over budget</span>
+          </td>
+          <td class="num">{{ row.limit | currency: 'EGP ' }}</td>
+          <td class="num">{{ row.spent | currency: 'EGP ' }}</td>
+          <td class="progress-col"><app-progress-bar [value]="row.spent" [max]="row.limit" [warnWhenFull]="true"></app-progress-bar></td>
+          <td class="num" [ngClass]="row.overBudget ? 'text-red' : 'text-green'">{{ row.variance | currency: 'EGP ' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

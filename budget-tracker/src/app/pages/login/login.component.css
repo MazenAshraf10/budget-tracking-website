@@ -1,0 +1,16 @@
+.auth-box {
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 28px;
+}
+
+.full {
+  width: 100%;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.switch {
+  text-align: center;
+  margin-top: 16px;
+}

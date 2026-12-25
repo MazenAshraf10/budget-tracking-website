@@ -1,0 +1,58 @@
+<div class="auth-box box">
+  <h1>Create an account</h1>
+  <p class="text-muted">Start tracking your income, expenses and goals</p>
+
+  <div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field">
+      <label for="name">Full name</label>
+      <input id="name" type="text" formControlName="name" />
+      <div class="error" *ngIf="registerForm.controls.name.touched && registerForm.controls.name.errors?.['required']">
+        Name is required.
+      </div>
+      <div class="error" *ngIf="registerForm.controls.name.touched && registerForm.controls.name.errors?.['minlength']">
+        Name must be at least 3 characters.
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+      <div class="error" *ngIf="registerForm.controls.email.touched && registerForm.controls.email.errors?.['required']">
+        Email is required.
+      </div>
+      <div class="error" *ngIf="registerForm.controls.email.touched && registerForm.controls.email.errors?.['email']">
+        Please enter a valid email.
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" />
+      <div class="error" *ngIf="registerForm.controls.password.touched && registerForm.controls.password.errors?.['required']">
+        Password is required.
+      </div>
+      <div class="error" *ngIf="registerForm.controls.password.touched && registerForm.controls.password.errors?.['minlength']">
+        Password must be at least 6 characters.
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="confirmPassword">Confirm password</label>
+      <input id="confirmPassword" type="password" formControlName="confirmPassword" />
+      <div class="error" *ngIf="registerForm.controls.confirmPassword.touched && registerForm.controls.confirmPassword.errors?.['required']">
+        Please confirm your password.
+      </div>
+      <div class="error" *ngIf="registerForm.controls.confirmPassword.touched && !registerForm.controls.confirmPassword.errors && registerForm.errors?.['passwordsMismatch']">
+        Passwords do not match.
+      </div>
+    </div>
+
+    <button mat-flat-button type="submit" class="full" [disabled]="loading">
+      {{ loading ? 'Creating account...' : 'Register' }}
+    </button>
+  </form>
+
+  <p class="switch">Already have an account? <a routerLink="/login">Login</a></p>
+</div>

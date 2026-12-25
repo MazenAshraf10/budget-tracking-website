@@ -1,0 +1,111 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Demo Student",
+      "email": "demo@budget.com",
+      "password": "demo1234"
+    }
+  ],
+  "incomes": [
+    {
+      "userId": 1,
+      "source": "Salary",
+      "amount": 10000,
+      "date": "2026-12-19",
+      "id": 6
+    },
+    {
+      "userId": 1,
+      "source": "Freelance",
+      "amount": 2500,
+      "date": "2026-12-19",
+      "id": 7
+    }
+  ],
+  "expenses": [
+    {
+      "userId": 1,
+      "title": "Netflix",
+      "amount": 200,
+      "category": "Entertainment",
+      "date": "2026-12-19",
+      "recurring": true,
+      "id": 10
+    },
+    {
+      "userId": 1,
+      "title": "rent",
+      "amount": 4000,
+      "category": "Rent",
+      "date": "2026-12-19",
+      "recurring": false,
+      "id": 12
+    }
+  ],
+  "budgets": [
+    {
+      "id": 1,
+      "userId": 1,
+      "month": "2026-11",
+      "categories": [
+        {
+          "category": "Rent",
+          "limit": 3000
+        },
+        {
+          "category": "Food",
+          "limit": 1200
+        },
+        {
+          "category": "Bills",
+          "limit": 600
+        },
+        {
+          "category": "Entertainment",
+          "limit": 400
+        }
+      ]
+    },
+    {
+      "userId": 1,
+      "month": "2026-12",
+      "categories": [
+        {
+          "category": "Rent",
+          "limit": 4000
+        },
+        {
+          "category": "Food",
+          "limit": 1500
+        }
+      ],
+      "id": 3
+    }
+  ],
+  "goals": [
+    {
+      "id": 1,
+      "userId": 1,
+      "name": "Summer vacation",
+      "targetAmount": 10000,
+      "savedAmount": 3500,
+      "deadline": "2027-07-01"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "name": "Pay off laptop installment",
+      "targetAmount": 6000,
+      "savedAmount": 4500,
+      "deadline": "2027-02-01"
+    },
+    {
+      "userId": 1,
+      "name": "New Laptop",
+      "targetAmount": 20000,
+      "savedAmount": 5000,
+      "id": 3
+    }
+  ]
+}

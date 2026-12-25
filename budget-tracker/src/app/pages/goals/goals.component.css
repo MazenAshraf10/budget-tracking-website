@@ -1,0 +1,50 @@
+.goal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.goal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.goal-card.reached {
+  border-color: var(--green);
+}
+
+.goal-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.goal-title h2 {
+  margin: 0;
+}
+
+.amounts {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.small {
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.add-money {
+  display: flex;
+  gap: 8px;
+}
+
+.add-money input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}

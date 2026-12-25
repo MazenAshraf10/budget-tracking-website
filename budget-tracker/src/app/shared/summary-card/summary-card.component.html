@@ -1,0 +1,7 @@
+<div class="summary-card" [ngClass]="color">
+  <p class="title">{{ title }}</p>
+  <p class="amount">{{ amount | currency: 'EGP ' }}</p>
+  <div class="extra">
+    <ng-content></ng-content>
+  </div>
+</div>

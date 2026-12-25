@@ -1,0 +1,37 @@
+<div class="auth-box box">
+  <h1>💰 Budget Tracker</h1>
+  <p class="text-muted">Log in to manage your budget</p>
+
+  <div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="you@example.com" />
+      <div class="error" *ngIf="loginForm.controls.email.touched && loginForm.controls.email.errors?.['required']">
+        Email is required.
+      </div>
+      <div class="error" *ngIf="loginForm.controls.email.touched && loginForm.controls.email.errors?.['email']">
+        Please enter a valid email.
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" placeholder="At least 6 characters" />
+      <div class="error" *ngIf="loginForm.controls.password.touched && loginForm.controls.password.errors?.['required']">
+        Password is required.
+      </div>
+      <div class="error" *ngIf="loginForm.controls.password.touched && loginForm.controls.password.errors?.['minlength']">
+        Password must be at least 6 characters.
+      </div>
+    </div>
+
+    <button mat-flat-button type="submit" class="full" [disabled]="loading">
+      {{ loading ? 'Logging in...' : 'Login' }}
+    </button>
+  </form>
+
+  <p class="switch">Don't have an account? <a routerLink="/register">Register</a></p>
+</div>

@@ -1,0 +1,8 @@
+<div class="track">
+  <div
+    class="fill"
+    [style.width.%]="value | percentOf: max"
+    [ngClass]="{ danger: warnWhenFull && value >= max, done: !warnWhenFull && value >= max }"
+  ></div>
+</div>
+<small>{{ value | percentOf: max }}%</small>

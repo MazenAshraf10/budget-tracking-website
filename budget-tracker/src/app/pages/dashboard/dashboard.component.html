@@ -1,0 +1,52 @@
+<h1>Welcome, {{ userName }} 👋</h1>
+<p class="text-muted">Your overview for {{ month | date: 'MMMM yyyy' }}</p>
+
+<p class="empty" *ngIf="loading">Loading...</p>
+
+<ng-container *ngIf="!loading">
+  <div class="cards">
+    <app-summary-card title="Income this month" [amount]="monthIncome" color="green">
+      <a routerLink="/income">View income →</a>
+    </app-summary-card>
+
+    <app-summary-card title="Expenses this month" [amount]="monthExpenses" color="red">
+      <span *ngIf="hasBudget">{{ overBudgetCount }} of {{ budgetCategoryCount }} budget categories over limit</span>
+      <span *ngIf="!hasBudget">No budget for this month · <a routerLink="/budgets">create one</a></span>
+    </app-summary-card>
+
+    <app-summary-card title="Balance (income − expenses)" [amount]="balance" color="blue">
+      <span class="text-green" *ngIf="balance > 0">You are saving money this month</span>
+      <span class="text-red" *ngIf="balance < 0">You are spending more than you earn</span>
+      <span *ngIf="balance === 0">Nothing saved yet this month</span>
+    </app-summary-card>
+  </div>
+
+  <div class="two-columns">
+    <div class="box">
+      <h2>Expenses by category (this month)</h2>
+      <app-chart *ngIf="categoryLabels.length > 0" type="doughnut" [labels]="categoryLabels" [datasets]="categoryDatasets"></app-chart>
+      <p class="empty" *ngIf="categoryLabels.length === 0">No expenses this month.</p>
+    </div>
+
+    <div class="box">
+      <h2>Income vs expenses by month</h2>
+      <app-chart *ngIf="monthLabels.length > 0" type="bar" [labels]="monthLabels" [datasets]="monthDatasets"></app-chart>
+      <p class="empty" *ngIf="monthLabels.length === 0">No income or expenses yet.</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="page-header">
+      <h2>Savings goals</h2>
+      <a routerLink="/goals">Manage goals →</a>
+    </div>
+    <p class="empty" *ngIf="goalRows.length === 0">No goals yet.</p>
+    <div class="goal-row" *ngFor="let goal of goalRows">
+      <div class="goal-info">
+        <strong>{{ goal.name }}</strong>
+        <span class="text-muted">{{ goal.savedAmount | currency: 'EGP ' }} / {{ goal.targetAmount | currency: 'EGP ' }}</span>
+      </div>
+      <app-progress-bar [value]="goal.savedAmount" [max]="goal.targetAmount"></app-progress-bar>
+    </div>
+  </div>
+</ng-container>
